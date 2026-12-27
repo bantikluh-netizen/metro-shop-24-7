@@ -1,1 +1,162 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoinShop | Black Russia</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090610;color:white;
+ font-family:Arial,sans-serif;
+ background-image:
+ radial-gradient(ellipse at 50% 0%,#50117c66,transparent 55%),
+ radial-gradient(ellipse at 100% 100%,#32105255,transparent 50%);
+ min-height:100vh;
+}
+header{
+ padding:22px 15px;text-align:center;
+ border-bottom:1px solid #9e40df55;
+ background:#10091be8;
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:#d9a1ff}
+.logo span{color:white}
+.subtitle{color:#a98bbd;font-size:12px;margin-top:7px}
+main{max-width:650px;margin:auto;padding:20px 15px 100px}
+.hero{
+ text-align:center;padding:35px 15px;
+ border:1px solid #a34ce966;border-radius:20px;
+ background:linear-gradient(140deg,#29103e,#100b1b);
+ box-shadow:0 0 30px #8c26c533;
+}
+.hero h1{font-size:29px;margin:0 0 12px}
+.hero p{color:#c6a9d8;line-height:1.5}
+.tag{color:#d89aff;font-size:12px;letter-spacing:2px}
+.section-title{font-size:19px;margin:28px 0 14px}
+.panel{
+ background:#171020;border:1px solid #67358a;
+ border-radius:16px;padding:18px;margin-bottom:16px;
+}
+label{display:block;color:#c9a9dc;margin-bottom:10px;font-size:14px}
+select{
+ width:100%;padding:15px;background:#241630;
+ border:1px solid #8950ae;border-radius:10px;
+ color:white;font-size:15px;outline:none;
+}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
+}
+.amount{
+ background:#241630;border:1px solid #59356f;
+ border-radius:11px;padding:14px 5px;
+ color:white;cursor:pointer;text-align:center;
+}
+.amount strong{display:block;font-size:15px}
+.amount small{display:block;color:#bd9acb;margin-top:5px}
+.amount.active{
+ background:linear-gradient(135deg,#7725b6,#a443e7);
+ border-color:#d6a0ff;box-shadow:0 0 14px #9b42dc77;
+}
+.total{
+ display:flex;justify-content:space-between;
+ padding:17px 0;font-size:17px;
+}
+.price{color:#dc9cff;font-weight:bold;font-size:23px}
+.buy{
+ display:block;width:100%;padding:17px;
+ border:0;border-radius:12px;
+ background:linear-gradient(90deg,#7523b7,#b044f0);
+ color:white;font-size:17px;font-weight:bold;
+ cursor:pointer;box-shadow:0 0 20px #9b35d866;
+}
+.buy:active{transform:scale(.98)}
+.note{text-align:center;color:#907ba0;font-size:12px;margin-top:13px}
+footer{
+ position:fixed;bottom:0;left:0;width:100%;
+ display:flex;justify-content:space-around;
+ padding:14px 5px;background:#100b19;
+ border-top:1px solid #713a9255;
+}
+footer a{color:#d6b3ed;text-decoration:none;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">COIN<span>SHOP</span></div>
+ <div class="subtitle">BLACK RUSSIA • МАГАЗИН ВИРТОВ</div>
+</header>
+
+<main>
+ <section class="hero">
+  <div class="tag">WELCOME TO COINSHOP</div>
+  <h1>Вирты Black Russia</h1>
+  <p>Выбирай сервер, количество валюты и оформляй заказ в пару нажатий!</p>
+ </section>
+
+ <h2 class="section-title">🌍 Выбери сервер</h2>
+ <section class="panel">
+  <label for="server">Твой игровой сервер</label>
+  <select id="server">
+   <option value="">Выбери сервер</option>
+   <option>RED</option><option>GREEN</option>
+   <option>BLUE</option><option>YELLOW</option>
+   <option>ORANGE</option><option>PURPLE</option>
+   <option>WHITE</option><option>BLACK</option>
+   <option>AQUA</option><option>CRYSTAL</option>
+   <option>RUBY</option><option>AMETHYST</option>
+  </select>
+ </section>
+
+ <h2 class="section-title">💰 Выбери количество</h2>
+ <section class="panel">
+  <div class="grid" id="amounts"></div>
+  <div class="total">
+   <span>Итого:</span>
+   <span class="price" id="total">35 ₽</span>
+  </div>
+  <button class="buy" onclick="order()">🛒 ОФОРМИТЬ ЗАКАЗ</button>
+  <div class="note">Цена: 35 ₽ за 1 миллион виртов</div>
+ </section>
+
+ <section class="panel" style="text-align:center">
+  <h3>🆘 Нужна помощь?</h3>
+  <p style="color:#bda4ca">Напиши нашей поддержке</p>
+  <a href="https://t.me/coinshop777" style="color:#d99aff">Связаться с поддержкой →</a>
+ </section>
+</main>
+
+<footer>
+ <a href="#">🏠 Главная</a>
+ <a href="#amounts">🛒 Купить</a>
+ <a href="https://t.me/coinshop777">🆘 Помощь</a>
+</footer>
+
+<script>
+let selected=1;
+const amounts=document.getElementById('amounts');
+for(let i=1;i<=300;i++){
+ const b=document.createElement('button');
+ b.className='amount'+(i===1?' active':'');
+ b.innerHTML='<strong>'+i+' млн</strong><small>'+(i*35)+' ₽</small>';
+ b.onclick=()=>{
+  selected=i;
+  document.querySelectorAll('.amount').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('total').textContent=(i*35).toLocaleString('ru-RU')+' ₽';
+ };
+ amounts.appendChild(b);
+}
+function order(){
+ const server=document.getElementById('server').value;
+ if(!server){alert('Сначала выбери сервер!');return;}
+ const text='Здравствуйте! Хочу заказать '+selected+
+ ' млн виртов. Сервер: '+server+
+ '. Стоимость: '+(selected*35)+' ₽.';
+ window.open('https://t.me/coinshop777?text='+encodeURIComponent(text),'_blank');
+}
+</script>
+</body>
+</html>
+
