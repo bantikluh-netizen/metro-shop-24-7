@@ -1,1 +1,135 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoinShop — Black Russia</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;color:white;font-family:Arial,sans-serif;
+ background:linear-gradient(-45deg,#080510,#210b38,#100b24,#35104c);
+ background-size:400% 400%;animation:bg 12s ease infinite;
+ min-height:100vh;padding:20px 14px 100px;
+}
+@keyframes bg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+header{text-align:center;padding:20px}
+.logo{font-size:36px;font-weight:900;letter-spacing:4px;
+ color:#d9a8ff;text-shadow:0 0 12px #a442ff,0 0 30px #a442ff}
+.subtitle{color:#c9b4dc}
+.panel{
+ max-width:520px;margin:15px auto;padding:22px;
+ background:#160e24dd;border:1px solid #9c45d9;
+ border-radius:20px;box-shadow:0 0 25px #8129ad55;
+}
+h2{color:#d9a8ff;text-align:center}
+label{display:block;margin:15px 0 8px;color:#d9b4e9}
+select,input{
+ width:100%;padding:14px;border-radius:12px;
+ border:1px solid #a34ce0;background:#211331;color:white;font-size:16px;
+}
+.price{text-align:center;font-size:24px;font-weight:bold;margin:20px;color:#e4b7ff}
+button,.link{
+ display:block;width:100%;padding:15px;margin-top:12px;
+ border:0;border-radius:12px;background:linear-gradient(90deg,#7926bd,#bd51ef);
+ color:white;font-size:16px;font-weight:bold;text-align:center;
+ text-decoration:none;cursor:pointer;box-shadow:0 0 15px #a43de777;
+}
+button:hover,.link:hover{filter:brightness(1.2)}
+.secondary{background:#30203f;border:1px solid #9852c4}
+.small{text-align:center;color:#bba8c9;font-size:13px}
+footer{
+ position:fixed;bottom:0;left:0;right:0;padding:10px;
+ background:#10091cee;display:flex;justify-content:center;gap:8px;
+ border-top:1px solid #69318b;
+}
+footer a{color:white;text-decoration:none;padding:12px 10px;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">COINSHOP</div>
+ <p class="subtitle">BLACK RUSSIA • МАГАЗИН ВИРТОВ</p>
+</header>
+
+<section class="panel" id="buy">
+ <h2>🛒 Купить вирты</h2>
+
+ <label for="server">Выбери сервер</label>
+ <select id="server"></select>
+
+ <label for="amount">Количество миллионов</label>
+ <input id="amount" type="number" min="1" max="300" value="1">
+
+ <div class="price" id="price">К оплате: 35 ₽</div>
+
+ <button onclick="order()">🚀 Заказать</button>
+ <p class="small">Цена: 35 ₽ за 1 миллион</p>
+</section>
+
+<section class="panel" id="servers">
+ <h2>🌍 Выбор сервера</h2>
+ <p class="small">Выбери сервер в списке выше.</p>
+</section>
+
+<section class="panel" id="help">
+ <h2>🆘 Помощь</h2>
+ <a class="link" href="https://t.me/coinshop777">Написать поддержке</a>
+ <a class="link secondary" href="https://t.me/blackmoney72">⭐ Отзывы</a>
+ <a class="link secondary" href="https://t.me/br_virtual">📖 Аккаунты и информация</a>
+</section>
+
+<footer>
+ <a href="#buy">🛒 Купить</a>
+ <a href="#servers">🌍 Сервера</a>
+ <a href="#help">🆘 Помощь</a>
+</footer>
+
+<script>
+const servers = [
+"RED","GREEN","BLUE","YELLOW","ORANGE","PURPLE","BLACK",
+"PINK","WHITE","BROWN","MAGENTA","CRIMSON","AQUA","LIME",
+"RUBY","EMERALD","SAPPHIRE","DIAMOND","PLATINUM","GOLD",
+"SILVER","BRONZE","VIOLET","INDIGO","TURQUOISE","AMETHYST",
+"ONYX","JADE","TOPAZ","PEARL","SUNRISE","SUNSET","NEON",
+"SHADOW","LEGEND","PHOENIX","DRAGON","TITAN","GALAXY",
+"UNIVERSE","COSMOS","ATLANTIS","MIRAGE","VEGAS","MIAMI",
+"CHICAGO","NEW YORK","LOS ANGELES","SAN FRANCISCO",
+"WASHINGTON","DETROIT","BOSTON","SEATTLE","DALLAS",
+"HOUSTON","DENVER","PHOENIX","PORTLAND","LAS VEGAS",
+"ALASKA"
+];
+
+const serverSelect=document.getElementById("server");
+servers.forEach(s=>{
+ const option=document.createElement("option");
+ option.value=s;option.textContent=s;
+ serverSelect.appendChild(option);
+});
+
+const amount=document.getElementById("amount");
+const price=document.getElementById("price");
+
+function updatePrice(){
+ let n=Math.floor(Number(amount.value)||1);
+ n=Math.max(1,Math.min(300,n));
+ amount.value=n;
+ price.textContent="К оплате: "+(n*35).toLocaleString("ru-RU")+" ₽";
+}
+amount.addEventListener("input",updatePrice);
+
+function order(){
+ updatePrice();
+ const n=Number(amount.value);
+ const server=serverSelect.value;
+ const total=n*35;
+ const message=`Здравствуйте! Хочу заказать вирты Black Russia.\nСервер: ${server}\nКоличество: ${n} млн\nСумма: ${total} ₽`;
+ window.open("https://t.me/coinshop777?text="+encodeURIComponent(message),"_blank");
+}
+updatePrice();
+</script>
+</body>
+</html>
+
